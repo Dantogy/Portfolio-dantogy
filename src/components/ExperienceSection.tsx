@@ -19,9 +19,51 @@ const ExperienceSection = () => {
           </div>
 
           <div className="relative pl-8 border-l border-primary/20">
+            {/* Job 0 - Current OJT */}
+            <div className="mb-12 relative">
+              <div className="absolute -left-[41px] top-0 w-3 h-3 rounded-full bg-primary animate-pulse-glow" />
+              <div className="glass rounded-xl p-6 border-glow">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 className="font-mono text-base font-semibold text-foreground">
+                    Web Scraping Developer (OJT)
+                  </h3>
+                  <span className="text-xs font-mono text-primary">Current · 150/500 hrs</span>
+                </div>
+                <p className="text-xs font-mono text-muted-foreground mb-3">MetaWatt</p>
+                <ul className="space-y-2 text-sm text-secondary-foreground">
+                  <li className="flex gap-2">
+                    <span className="text-primary mt-1">▹</span>
+                    Developing and maintaining Python-based web scrapers to extract county property data, legal records, and public information across multiple US states
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary mt-1">▹</span>
+                    Building modular scraping pipelines with structured JSONL output, data enrichment layers, and automated scheduling via n8n workflows
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary mt-1">▹</span>
+                    Implementing robust error handling, rate limiting, and anti-detection strategies to ensure reliable large-scale data collection
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary mt-1">▹</span>
+                    Collaborating with the team to parse complex HTML structures, handle pagination, and normalize data from diverse county websites
+                  </li>
+                </ul>
+                {/* Progress bar */}
+                <div className="mt-4">
+                  <div className="flex justify-between text-xs font-mono text-muted-foreground mb-1">
+                    <span>OJT Progress</span>
+                    <span>150 / 500 hours</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
+                    <div className="h-full rounded-full bg-primary transition-all" style={{ width: "30%" }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Job 1 */}
             <div className="mb-12 relative">
-              <div className="absolute -left-[41px] top-0 w-3 h-3 rounded-full bg-primary box-glow" />
+              <div className="absolute -left-[41px] top-0 w-3 h-3 rounded-full bg-primary" />
               <div className="glass rounded-xl p-6 border-glow">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <h3 className="font-mono text-base font-semibold text-foreground">
