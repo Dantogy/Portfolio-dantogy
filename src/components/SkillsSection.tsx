@@ -14,7 +14,7 @@ const skillCategories = [
   },
   {
     title: "🤖 Automation & Tools",
-    skills: ["n8n Workflows", "Web Scraping", "Postman", "Render", "Git & GitHub"],
+    skills: ["n8n Workflows", "Web Scraping", "Playwright", "BeautifulSoup", "Selenium", "GHL", "Postman", "Render", "Git & GitHub"],
     color: "primary" as const,
   },
   {
