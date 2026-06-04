@@ -7,7 +7,11 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-30" />
+        <img
+          src={heroBg}
+          alt=""
+          className="w-full h-full object-cover opacity-30"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/80 to-background" />
         <div className="absolute inset-0 scanline pointer-events-none" />
       </div>
@@ -45,7 +49,10 @@ const HeroSection = () => {
         >
           I bridge the gap between{" "}
           <span className="text-primary text-glow">Human Workflows</span> and{" "}
-          <span className="text-accent text-glow-accent">Computer Automation</span>.
+          <span className="text-accent text-glow-accent">
+            Computer Automation
+          </span>
+          .
         </motion.p>
 
         <motion.p
@@ -54,7 +61,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-sm text-muted-foreground font-mono mb-8"
         >
-          Former Executive Assistant → Full-Stack Developer 🇵🇭
+          Former Executive Assistant → Full-Stack Developer 🇵🇭 |BSIT Graduate
         </motion.p>
 
         {/* Location & Contact */}
@@ -65,7 +72,8 @@ const HeroSection = () => {
           className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground mb-10"
         >
           <span className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-primary" /> Cebu City, Philippines
+            <MapPin className="w-3.5 h-3.5 text-primary" /> Cebu City,
+            Philippines
           </span>
           <span className="flex items-center gap-1.5">
             <Phone className="w-3.5 h-3.5 text-primary" /> +63 947 324 8313
@@ -83,9 +91,21 @@ const HeroSection = () => {
           className="flex items-center justify-center gap-4"
         >
           {[
-            { icon: Github, href: "https://github.com/Dantogy", label: "GitHub" },
-            { icon: Linkedin, href: "https://www.linkedin.com/in/dante-ygot-1a7203369/", label: "LinkedIn" },
-            { icon: Facebook, href: "https://www.facebook.com/danTogy/", label: "Facebook" },
+            {
+              icon: Github,
+              href: "https://github.com/Dantogy",
+              label: "GitHub",
+            },
+            {
+              icon: Linkedin,
+              href: "https://www.linkedin.com/in/dante-ygot-1a7203369/",
+              label: "LinkedIn",
+            },
+            {
+              icon: Facebook,
+              href: "https://www.facebook.com/danTogy/",
+              label: "Facebook",
+            },
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}

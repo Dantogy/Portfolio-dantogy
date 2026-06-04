@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderOpen, ExternalLink, X, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  FolderOpen,
+  ExternalLink,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 import purfectMatch1 from "@/assets/projects/purfect-match-1.png";
 import purfectMatch2 from "@/assets/projects/purfect-match-2.png";
@@ -12,6 +18,18 @@ import parkingSystem1 from "@/assets/projects/parking-system-1.png";
 import parkingSystem2 from "@/assets/projects/parking-system-2.png";
 import webScraping1 from "@/assets/projects/web-scraping-1.png";
 import webScraping2 from "@/assets/projects/web-scraping-2.png";
+import ieeeEval1 from "@/assets/projects/ieeeEval1.png";
+import ieeeEval2 from "@/assets/projects/ieeeEval2.png";
+import ieeeEval3 from "@/assets/projects/ieeeEval3.png";
+import ieeeEval4 from "@/assets/projects/ieeeEval4.png";
+import ieeeEval5 from "@/assets/projects/ieeeEval5.png";
+import ieeeEval6 from "@/assets/projects/ieeeEval6.png";
+import ieeeEval7 from "@/assets/projects/ieeeEval7.png";
+import ieeeEval8 from "@/assets/projects/ieeeEval8.png";
+import ieeeEval9 from "@/assets/projects/ieeeEval9.png";
+import ieeeEval10 from "@/assets/projects/ieeeEval10.png";
+import corePrompt1 from "@/assets/projects/corePrompt1.png";
+import corePrompt2 from "@/assets/projects/corePrompt2.png";
 
 const projects = [
   {
@@ -72,18 +90,74 @@ const projects = [
       "CourtVIEW legal case data being extracted",
     ],
   },
+  {
+    title: "IEEE Docs Evaluator",
+    description:
+      "An AI-powered capstone system that automates the validation of SRS documents against IEEE 830-1998 and ISO/IEC 29148 standards, providing real-time feedback and completeness scoring.",
+    longDescription:
+      "The IEEE Docs Evaluator is a specialized tool designed to replace manual review processes for technical documentation. Built with a robust backend using Java and Apache Tika/PDFBox for parsing, it utilizes an AI Orchestration module integrated with Google Gemini to analyze document structure, traceability, and requirement numbering. The system features a multimodal evaluation engine that generates rubric-based grading and actionable feedback for student submissions.",
+    tags: ["Java", "AI Orchestration", "Gemini API", "IEEE Standards"],
+    number: "05",
+    images: [
+      ieeeEval1,
+      ieeeEval2,
+      ieeeEval3,
+      ieeeEval4,
+      ieeeEval5,
+      ieeeEval6,
+      ieeeEval7,
+      ieeeEval8,
+      ieeeEval9,
+      ieeeEval10,
+    ],
+    captions: [
+      "Login Page of the IEEE Docs Evaluator System no need for registration, just sign in with Google",
+      "Admin Page's main dashboard",
+      "AI Evaluation running and generating feedback for a student submission",
+      "Student Page's main dashboard",
+      "Professor's Evaluation submitted to the student from the teacher side",
+      "Professor's Evaluation scrolled down to missing sections and weaknesses identified by the AI",
+      "Google Docs synchronized with the Submission, Supabase Db and our system",
+      "Google Docs providing email addresses with Teacher role access",
+      "Google Docs providing email addresses with Student role access",
+      "Students Google forms submission link linked to the system and synchronized with the database",
+    ],
+  },
+  {
+    title: "CorePrompt AI",
+    description:
+      "A privacy-first, local AI fitness architect designed to generate biometric-scaled workout regimens entirely on-device using an optimized Mistral-7B model.",
+    longDescription:
+      "CorePrompt AI functions as a localized hybrid fitness intelligence platform built for the Midterm Project. By eliminating external cloud dependencies, the system processes sensitive personal biometric data with absolute privacy. It utilizes a locally deployed Mistral-7B model to evaluate user physical metrics, fitness baselines, and scheduling goals, dynamically structuring tailored training architectures without compromising performance on consumer hardware.",
+    tags: [
+      "Local LLM",
+      "Mistral-7B",
+      "AI Prompt Engineering",
+      "Fitness Architecture",
+    ],
+    number: "06",
+    images: [corePrompt1, corePrompt2],
+    captions: [
+      "CorePrompt AI local inference engine parsing user biometric profiles",
+      "Tailored workout generation screen running via localized Mistral-7B",
+    ],
+  },
 ];
 
 interface ProjectModalProps {
-  project: typeof projects[0];
+  project: (typeof projects)[0];
   onClose: () => void;
 }
 
 const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const [currentImage, setCurrentImage] = useState(0);
 
-  const nextImage = () => setCurrentImage((prev) => (prev + 1) % project.images.length);
-  const prevImage = () => setCurrentImage((prev) => (prev - 1 + project.images.length) % project.images.length);
+  const nextImage = () =>
+    setCurrentImage((prev) => (prev + 1) % project.images.length);
+  const prevImage = () =>
+    setCurrentImage(
+      (prev) => (prev - 1 + project.images.length) % project.images.length,
+    );
 
   return (
     <motion.div
@@ -104,8 +178,12 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-primary/10">
           <div>
-            <span className="font-mono text-xs text-primary">Project {project.number}</span>
-            <h2 className="font-mono text-xl font-bold text-foreground">{project.title}</h2>
+            <span className="font-mono text-xs text-primary">
+              Project {project.number}
+            </span>
+            <h2 className="font-mono text-xl font-bold text-foreground">
+              {project.title}
+            </h2>
           </div>
           <button
             onClick={onClose}
@@ -165,7 +243,9 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 key={idx}
                 onClick={() => setCurrentImage(idx)}
                 className={`w-2 h-2 rounded-full transition-all ${
-                  idx === currentImage ? "bg-primary w-6" : "bg-muted-foreground/30"
+                  idx === currentImage
+                    ? "bg-primary w-6"
+                    : "bg-muted-foreground/30"
                 }`}
               />
             ))}
@@ -196,10 +276,16 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
               key={idx}
               onClick={() => setCurrentImage(idx)}
               className={`rounded-lg overflow-hidden border-2 transition-all ${
-                idx === currentImage ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"
+                idx === currentImage
+                  ? "border-primary"
+                  : "border-transparent opacity-60 hover:opacity-100"
               }`}
             >
-              <img src={img} alt={project.captions[idx]} className="w-full h-20 object-cover" />
+              <img
+                src={img}
+                alt={project.captions[idx]}
+                className="w-full h-20 object-cover"
+              />
             </button>
           ))}
         </div>
@@ -209,7 +295,9 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 };
 
 const ProjectsSection = () => {
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<
+    (typeof projects)[0] | null
+  >(null);
 
   return (
     <>
@@ -223,7 +311,9 @@ const ProjectsSection = () => {
           >
             <div className="flex items-center gap-3 mb-12">
               <FolderOpen className="w-5 h-5 text-primary" />
-              <h2 className="font-mono text-sm text-primary tracking-widest uppercase">Projects</h2>
+              <h2 className="font-mono text-sm text-primary tracking-widest uppercase">
+                Projects
+              </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -276,7 +366,8 @@ const ProjectsSection = () => {
                     </div>
 
                     <p className="text-xs font-mono text-primary/60 mt-3">
-                      Click to view {project.images.length} screenshot{project.images.length > 1 ? "s" : ""} →
+                      Click to view {project.images.length} screenshot
+                      {project.images.length > 1 ? "s" : ""} →
                     </p>
                   </div>
                 </motion.div>
@@ -288,7 +379,10 @@ const ProjectsSection = () => {
 
       <AnimatePresence>
         {selectedProject && (
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
         )}
       </AnimatePresence>
     </>

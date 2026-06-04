@@ -4,17 +4,65 @@ import { Zap } from "lucide-react";
 const skillCategories = [
   {
     title: "🎨 Frontend & UI",
-    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "ReactJS", "TypeScript", "Tailwind CSS"],
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "ReactJS",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
     color: "primary" as const,
   },
   {
     title: "⚙️ Backend & Database",
-    skills: ["Spring Boot (Java)", "Django (Python)", "REST APIs", "MySQL", "PostgreSQL", "MongoDB", "Supabase"],
+    skills: [
+      "Spring Boot (Java)",
+      "Django (Python)",
+      "REST APIs",
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+    ],
     color: "accent" as const,
   },
   {
     title: "🤖 Automation & Tools",
-    skills: ["n8n Workflows", "Web Scraping", "Playwright", "BeautifulSoup", "Selenium", "GHL", "Postman", "Render", "Git & GitHub"],
+    skills: [
+      "n8n Workflows",
+      "Web Scraping",
+      "Playwright",
+      "BeautifulSoup",
+      "Selenium",
+      "GHL",
+      "Postman",
+      "Render",
+      "Git & GitHub",
+    ],
+    color: "primary" as const,
+  },
+  {
+    title: "☁️ Cloud & DevOps",
+    skills: [
+      "AWS (Certified)",
+      "Render",
+      "Git/GitHub",
+      "Agile/Scrum",
+      "CI/CD Basics",
+    ],
+    color: "accent" as const,
+  },
+  {
+    title: "🤖 AI & Automation",
+    skills: [
+      "LLM Optimization",
+      "n8n",
+      "Playwright",
+      "Selenium",
+      "Web Scraping",
+      "Python Scripts",
+    ],
     color: "primary" as const,
   },
   {
@@ -24,7 +72,13 @@ const skillCategories = [
   },
   {
     title: "💡 Soft Skills",
-    skills: ["Fast Learner", "Detail-oriented", "Team Player", "Adaptable", "Self-motivated"],
+    skills: [
+      "Fast Learner",
+      "Detail-oriented",
+      "Team Player",
+      "Adaptable",
+      "Self-motivated",
+    ],
     color: "primary" as const,
   },
 ];
@@ -41,7 +95,9 @@ const SkillsSection = () => {
         >
           <div className="flex items-center gap-3 mb-12">
             <Zap className="w-5 h-5 text-primary" />
-            <h2 className="font-mono text-sm text-primary tracking-widest uppercase">The Arsenal</h2>
+            <h2 className="font-mono text-sm text-primary tracking-widest uppercase">
+              The Arsenal
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
